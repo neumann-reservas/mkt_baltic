@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Estratégico Directivo 2026 | Baltic</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #030014;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --primary: #a855f7; /* Purple */
+            --accent: #06b6d4; /* Cyan */
+            --success: #22c55e;
+            --danger: #ef4444;
+            --make: #6f42c1; /* Make Purple */
+            --bitrix: #2fc6f6; /* Bitrix Blue */
+            --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        
+        body {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- FONDO ANIMADO --- */
+        .bg-grid {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(168, 85, 247, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px; z-index: -2;
+            transform: perspective(500px) rotateX(20deg) scale(1.5);
+            animation: gridMove 20s linear infinite;
+        }
+        @keyframes gridMove { 0% { transform: perspective(500px) rotateX(20deg) scale(1.5) translateY(0); } 100% { transform: perspective(500px) rotateX(20deg) scale(1.5) translateY(50px); } }
+
+        .glow-orb { position: fixed; width: 600px; height: 600px; border-radius: 50%; filter: blur(100px); opacity: 0.4; z-index: -1; animation: orbFloat 10s infinite alternate; }
+        .orb-1 { top: -10%; left: -10%; background: var(--primary); }
+        .orb-2 { bottom: -10%; right: -10%; background: var(--accent); }
+
+        /* --- ESTRUCTURA --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        section { padding: 80px 0; position: relative; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-family: 'Space Grotesk', sans-serif; font-size: 2.8rem; margin-bottom: 10px; }
+        .gradient-text { background: linear-gradient(to right, #fff, var(--accent), var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* --- HERO --- */
+        .hero { min-height: 90vh; display: flex; align-items: center; justify-content: center; text-align: center; flex-direction: column; }
+        .hero-tag {
+            border: 1px solid var(--accent); color: var(--accent);
+            padding: 8px 20px; border-radius: 30px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 20px;
+            background: rgba(6, 182, 212, 0.1); backdrop-filter: blur(10px);
+        }
+        .hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(3rem, 6vw, 6rem); font-weight: 700; margin-bottom: 20px; text-shadow: 0 0 50px rgba(168, 85, 247, 0.5); }
+        
+        /* --- CARDS & GRIDS --- */
+        .process-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        
+        .card {
+            background: var(--bg-card); backdrop-filter: blur(20px);
+            border: var(--glass-border); border-radius: 24px; padding: 40px;
+            transition: 0.4s; position: relative; overflow: hidden; display: flex; flex-direction: column; height: 100%;
+        }
+        .card:hover { transform: translateY(-5px); border-color: var(--primary); box-shadow: 0 20px 50px rgba(168, 85, 247, 0.15); }
+        .card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; margin-bottom: 15px; display:flex; align-items:center; gap:10px; }
+        .card p { color: #cbd5e1; font-size: 1rem; line-height: 1.7; margin-bottom: 15px; }
+        
+        .step-badge { background: var(--accent); color:black; font-weight:800; padding:2px 10px; border-radius:20px; font-size:0.8rem; }
+        
+        .hl { font-weight: 700; color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.3); }
+        .hl-crm { color: #3b82f6; } 
+        .hl-meta { color: #0ea5e9; } 
+        
+        /* --- ANALITICA ANIMADA --- */
+        .analytics-dashboard {
+            background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px; padding: 40px; position: relative; overflow: hidden;
+            display: grid; grid-template-columns: 2fr 1fr; gap: 40px;
+        }
+        .graph-area { display: flex; align-items: flex-end; justify-content: space-between; height: 300px; padding-bottom: 20px; border-bottom: 2px solid rgba(255,255,255,0.1); position: relative; }
+        .graph-bar { width: 12%; border-radius: 8px 8px 0 0; position: relative; opacity: 0.8; transition: height 0.5s ease; }
+        .gb-1 { background: linear-gradient(to top, var(--primary), #d8b4fe); animation: barGrow 3s infinite alternate; }
+        .gb-2 { background: linear-gradient(to top, var(--accent), #67e8f9); animation: barGrow 4s infinite alternate 0.5s; }
+        .gb-3 { background: linear-gradient(to top, var(--success), #86efac); animation: barGrow 2.5s infinite alternate 1s; }
+        .gb-4 { background: linear-gradient(to top, #f59e0b, #fcd34d); animation: barGrow 3.5s infinite alternate 0.2s; }
+        .gb-5 { background: linear-gradient(to top, #ef4444, #fca5a5); animation: barGrow 4.5s infinite alternate 1.5s; }
+        @keyframes barGrow { 0% { height: 20%; } 100% { height: 90%; } }
+        .live-feed { font-family: 'Courier New', monospace; font-size: 0.9rem; color: var(--accent); display: flex; flex-direction: column; gap: 10px; height: 300px; overflow: hidden; position: relative; }
+        .feed-item { padding: 10px; background: rgba(0,0,0,0.3); border-radius: 8px; border-left: 3px solid var(--success); opacity: 0; animation: feedFade 4s infinite; }
+        .f-1 { animation-delay: 0s; } .f-2 { animation-delay: 1.3s; } .f-3 { animation-delay: 2.6s; }
+        @keyframes feedFade { 0% { opacity:0; transform:translateX(20px); } 10% { opacity:1; transform:translateX(0); } 90% { opacity:1; } 100% { opacity:0; transform:translateY(-10px); } }
+
+        /* --- TIKTOK MOCKUPS --- */
+        .phone-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 40px; }
+        .phone-mockup {
+            border: 8px solid #1e1e1e; border-radius: 35px; background: #000;
+            aspect-ratio: 9/19; position: relative; overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6); transition: 0.4s;
+        }
+        .phone-mockup:hover { transform: translateY(-15px) scale(1.02); box-shadow: 0 50px 80px rgba(168, 85, 247, 0.25); border-color: #333; }
+        
+        .phone-screen {
+            width: 100%; height: 100%; position: absolute; top:0; left:0;
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px;
+            transition: background-image 1s ease-in-out;
+        }
+
+        @keyframes bgCycle1 {
+            0%, 100% { background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=80'); }
+            33% { background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80'); }
+            66% { background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?auto=format&fit=crop&w=600&q=80'); }
+        }
+        @keyframes bgCycle2 {
+            0%, 100% { background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1596524430615-b46475ddff6e?auto=format&fit=crop&w=600&q=80'); }
+            33% { background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=600&q=80'); }
+            66% { background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1534536281715-e28d76689b4d?auto=format&fit=crop&w=600&q=80'); }
+        }
+        @keyframes bgCycle3 {
+            0%, 100% { background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('https://www.contabilidadtk.es/sites/contabilidadtk.es/files/inteligencia-artificial-analisis-cuentas.jpg'); }
+            33% { background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80'); }
+            66% { background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80'); }
+        }
+
+        .bg-cycle-1 { animation: bgCycle1 15s infinite ease-in-out; }
+        .bg-cycle-2 { animation: bgCycle2 12s infinite ease-in-out; }
+        .bg-cycle-3 { animation: bgCycle3 18s infinite ease-in-out; }
+
+        .hook-box { 
+            background: #fff; color: #000; padding: 12px 15px; 
+            font-weight: 800; font-size: 1.1rem; text-align: center;
+            transform: rotate(-3deg); box-shadow: 5px 5px 0px var(--danger);
+            margin-bottom: 20px; width: 95%; min-height: 60px; display: flex; align-items: center; justify-content: center;
+        }
+        .typing-cursor::after { content: '|'; animation: blink 1s infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+        .social-sidebar { position: absolute; right: 10px; bottom: 80px; display: flex; flex-direction: column; gap: 20px; align-items: center; z-index: 10; }
+        .s-icon { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.2); backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: white; }
+
+        /* --- TECH STACK FLOW --- */
+        .tech-flow-container {
+            display: flex; align-items: center; justify-content: space-between;
+            background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05);
+            padding: 50px 30px; border-radius: 30px; margin-top: 50px;
+            position: relative; overflow: hidden;
+        }
+        .tf-step { text-align: center; position: relative; z-index: 2; width: 20%; }
+        .tf-icon { 
+            width: 90px; height: 90px; background: #0f172a; border-radius: 20px; 
+            border: 2px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center;
+            font-size: 2.5rem; color: white; margin: 0 auto 15px; transition: 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .tf-step:hover .tf-icon { transform: scale(1.1); border-color: var(--accent); }
+        .tf-label { font-weight: 800; color: white; display: block; margin-bottom: 5px; }
+        .tf-sub { font-size: 0.8rem; color: #94a3b8; }
+        .tf-arrow { font-size: 1.5rem; color: rgba(255,255,255,0.2); animation: pulseArrow 2s infinite; }
+        @keyframes pulseArrow { 0%, 100% { opacity:0.3; transform:translateX(0); } 50% { opacity:1; transform:translateX(5px); } }
+        .future-badge {
+            background: linear-gradient(90deg, var(--primary), var(--danger));
+            padding: 4px 12px; border-radius: 12px; font-size: 0.7rem; font-weight: 800;
+            text-transform: uppercase; margin-top: 10px; display: inline-block;
+        }
+
+        /* --- ORGANIC & QA GRID --- */
+        .organic-qa-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; margin-top: 30px; }
+        
+        .mock-comment {
+            background: rgba(255,255,255,0.1); border-radius: 15px; padding: 15px;
+            display: flex; gap: 10px; align-items: flex-start; margin-top: 20px;
+            font-size: 0.9rem; border: 1px solid rgba(255,255,255,0.1);
+        }
+        .mc-avatar { width: 40px; height: 40px; background: #ddd; border-radius: 50%; flex-shrink: 0; }
+        
+        .meeting-cycle {
+            display: flex; align-items: center; justify-content: center; gap: 15px; margin-top: 20px;
+        }
+        .mc-step { 
+            background: rgba(0,0,0,0.3); padding: 10px 20px; border-radius: 50px; 
+            font-size: 0.8rem; font-weight: 700; border: 1px solid var(--accent);
+        }
+
+        /* --- SUMMARY NODE --- */
+        .marketing-summary-container {
+            display: flex; gap: 20px; justify-content: space-between; align-items: stretch;
+            margin-top: 60px;
+        }
+        .ms-node {
+            background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px; padding: 30px; flex: 1; display: flex; flex-direction: column;
+            align-items: center; text-align: center; position: relative; transition: 0.3s;
+        }
+        .ms-node:hover { border-color: var(--accent); transform: translateY(-5px); }
+        .ms-icon { font-size: 2.5rem; margin-bottom: 20px; color: var(--accent); }
+        .ms-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
+        .ms-list { list-style: none; text-align: left; width: 100%; font-size: 0.9rem; color: #cbd5e1; }
+        .ms-list li { margin-bottom: 8px; padding-left: 15px; position: relative; }
+        .ms-list li::before { content: '•'; color: var(--success); position: absolute; left: 0; }
+        
+        .ms-arrow-container { display: flex; align-items: center; justify-content: center; font-size: 2rem; color: rgba(255,255,255,0.1); }
+
+        .baltic-badge {
+            background: linear-gradient(90deg, #fff, #94a3b8); color: #000;
+            padding: 5px 15px; border-radius: 5px; font-weight: 800; font-size: 0.8rem;
+            display: inline-block; margin-bottom: 15px; letter-spacing: 1px;
+        }
+
+        /* --- CTA --- */
+        .cta-box {
+            text-align: center; background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(168,85,247,0.1));
+            border: 1px solid var(--primary); padding: 80px 20px; border-radius: 40px; margin-top: 80px;
+            backdrop-filter: blur(20px);
+        }
+        .btn-neon {
+            display: inline-block; margin-top: 30px; padding: 18px 60px;
+            background: var(--accent); color: #000; text-decoration: none;
+            font-weight: 800; text-transform: uppercase; letter-spacing: 2px;
+            border-radius: 50px; cursor: pointer; transition: 0.3s; border: none;
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+        }
+        .btn-neon:hover { transform: scale(1.05); box-shadow: 0 0 50px rgba(6, 182, 212, 0.8); background: #fff; }
+
+        @media (max-width: 900px) {
+            .process-grid, .phone-container, .analytics-dashboard, .services-grid, .organic-qa-grid { grid-template-columns: 1fr; }
+            .tech-flow-container, .marketing-summary-container { flex-direction: column; gap: 40px; }
+            .tf-step { width: 100%; }
+            .ms-arrow-container { transform: rotate(90deg); }
+            .hero h1 { font-size: 3rem; }
+            .analytics-dashboard { height: auto; }
+            .live-feed { height: 150px; margin-top: 20px; }
+            .meeting-cycle { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-grid"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <div class="container">
+        
+        <!-- HERO -->
+        <section class="hero">
+            <span class="hero-tag">Visión Estratégica 2026</span>
+            <h1>CICLO COMERCIAL <br><span class="gradient-text">AUTOMATIZADO</span></h1>
+            <p style="color:#94a3b8; font-size:1.2rem; max-width:700px; margin-top:20px;">
+                Ecosistema de captación, gestión y venta. Tecnología que trabaja para tu equipo comercial.
+            </p>
+            <div style="margin-top: 50px;">
+                <i class="fas fa-chevron-down" style="animation: bounce 2s infinite; opacity: 0.5;"></i>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 1: EL FLUJO ESTRATÉGICO -->
+        <section>
+            <div class="section-header">
+                <h2>1. Estrategia de Ejecución</h2>
+                <p style="color:#94a3b8;">Del primer impacto a la firma del contrato.</p>
+            </div>
+            
+            <div class="process-grid">
+                <div class="card">
+                    <h3><span class="step-badge">FASE 1</span> Inteligencia & Contenido</h3>
+                    <p>Iniciamos con un <span class="hl">Estudio de Mercado</span> y revisión de base de clientes. Producimos <span class="hl">Demos de Alto Impacto</span> que atacan el problema real del usuario.</p>
+                </div>
+                <div class="card">
+                    <h3><span class="step-badge">FASE 2</span> Difusión & Captura</h3>
+                    <p>Lanzamos campañas en <span class="hl-meta">Meta & TikTok Ads</span>. El cliente interesado llena un <span class="hl">Formulario Nativo</span> sin salir de la app.</p>
+                </div>
+                <div class="card">
+                    <h3><span class="step-badge">FASE 3</span> Centralización CRM</h3>
+                    <p>El Lead ingresa a <span class="hl-crm">Bitrix24</span>. El sistema detecta el interés y lo <span class="hl">asigna en tiempo real</span> al especialista adecuado.</p>
+                </div>
+                <div class="card">
+                    <h3><span class="step-badge">FASE 4</span> Cierre & Firma</h3>
+                    <p>Gestión de <span class="hl">Reunión/Demo</span> personalizada. Presentación del producto, negociación y firma de contrato digital.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: ANALÍTICA VIVA -->
+        <section>
+            <div class="section-header">
+                <h2>2. Analítica en Tiempo Real</h2>
+                <p style="color:#94a3b8;">Visualización de crecimiento y gestión de leads en Bitrix24.</p>
+            </div>
+            
+            <div class="analytics-dashboard">
+                <div class="graph-area">
+                    <div style="position:absolute; top:10px; left:0; color:white; font-weight:bold;">Tendencia de Leads Q1</div>
+                    <div class="graph-bar gb-1"></div>
+                    <div class="graph-bar gb-2"></div>
+                    <div class="graph-bar gb-3"></div>
+                    <div class="graph-bar gb-4"></div>
+                    <div class="graph-bar gb-5"></div>
+                </div>
+                <div class="live-feed">
+                    <div style="border-bottom:1px solid #333; padding-bottom:10px; margin-bottom:10px; color:white;">
+                        <i class="fas fa-terminal"></i> Bitrix24 Activity Log
+                    </div>
+                    <div class="feed-item f-1"><strong>[NUEVO LEAD]</strong> Origen: TikTok Ads</div>
+                    <div class="feed-item f-2"><strong>[ASIGNACIÓN]</strong> Bot -> Especialista IA</div>
+                    <div class="feed-item f-3"><strong>[EXITO]</strong> <span style="color:var(--success)">Reunión Agendada</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: DEMOS INTERACTIVOS -->
+        <section>
+            <div class="section-header">
+                <h2>3. Nuestros Servicios (Formato Demo)</h2>
+                <p style="color:#94a3b8;">Impacto visual de corto formato. Los fondos cambian automáticamente para mostrar dinamismo.</p>
+            </div>
+
+            <div class="phone-container">
+                <!-- INTRANET -->
+                <div class="phone-mockup">
+                    <div class="phone-screen bg-cycle-1">
+                        <div class="hook-box"><span class="typing-cursor" id="type-1"></span></div>
+                        <div style="color:white; text-align:center;">
+                            <i class="fas fa-laptop-code" style="font-size:3rem; margin-bottom:10px; color:var(--accent);"></i>
+                            <p style="font-weight:700; text-shadow:0 2px 4px black;">INTRANET 360°</p>
+                        </div>
+                        <div class="social-sidebar">
+                            <div><div class="s-icon"><i class="fas fa-heart"></i></div></div>
+                            <div><div class="s-icon"><i class="fas fa-share"></i></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IA / VOICEBOTS -->
+                <div class="phone-mockup">
+                    <div class="phone-screen bg-cycle-2">
+                        <div class="hook-box" style="border: 2px solid var(--primary); color: var(--primary); background:white;">
+                            <span class="typing-cursor" id="type-2"></span>
+                        </div>
+                        <div style="color:white; text-align:center;">
+                            <i class="fas fa-headset" style="font-size:3rem; margin-bottom:10px; color:var(--primary);"></i>
+                            <p style="font-weight:700; text-shadow:0 2px 4px black;">ATENCIÓN IA</p>
+                        </div>
+                         <div class="social-sidebar">
+                            <div><div class="s-icon"><i class="fas fa-heart"></i></div></div>
+                            <div><div class="s-icon"><i class="fas fa-share"></i></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HOTMART (IMAGEN ACTUALIZADA) -->
+                <div class="phone-mockup">
+                    <div class="phone-screen bg-cycle-3">
+                        <div class="hook-box" style="background:var(--success); color:white; border:none;">
+                            <span class="typing-cursor" id="type-3"></span>
+                        </div>
+                        <div style="color:white; text-align:center;">
+                            <i class="fas fa-shopping-cart" style="font-size:3rem; margin-bottom:10px; color:#fff;"></i>
+                            <p style="font-weight:700; text-shadow:0 2px 4px black;">E-COMMERCE</p>
+                        </div>
+                         <div class="social-sidebar">
+                            <div><div class="s-icon"><i class="fas fa-heart"></i></div></div>
+                            <div><div class="s-icon"><i class="fas fa-share"></i></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: ARQUITECTURA -->
+        <section>
+            <div class="section-header">
+                <h2>4. Arquitectura de Automatización</h2>
+                <p style="color:#94a3b8;">La maquinaria invisible que procesa los datos.</p>
+            </div>
+            
+            <div class="tech-flow-container">
+                <div class="tf-step">
+                    <div class="tf-icon" style="color:#fff;"><i class="fab fa-tiktok"></i></div>
+                    <span class="tf-label">Captación</span>
+                    <span class="tf-sub">Meta & TikTok Ads</span>
+                </div>
+                <div class="tf-arrow"><i class="fas fa-chevron-right"></i></div>
+                <div class="tf-step">
+                    <div class="tf-icon" style="color:var(--make); border-color:var(--make);"><i class="fas fa-bolt"></i></div>
+                    <span class="tf-label">Orquestación</span>
+                    <span class="tf-sub">Make (Integromat)</span>
+                </div>
+                <div class="tf-arrow"><i class="fas fa-chevron-right"></i></div>
+                <div class="tf-step">
+                    <div class="tf-icon" style="color:var(--bitrix); border-color:var(--bitrix);"><i class="fas fa-database"></i></div>
+                    <span class="tf-label">Gestión</span>
+                    <span class="tf-sub">Bitrix24 CRM</span>
+                </div>
+                <div class="tf-arrow"><i class="fas fa-chevron-right"></i></div>
+                <div class="tf-step">
+                    <div class="tf-icon" style="color:var(--primary); border-color:var(--primary); box-shadow:0 0 20px rgba(168,85,247,0.4);"><i class="fas fa-robot"></i></div>
+                    <span class="tf-label">Atención IA</span>
+                    <span class="future-badge">Proyección Futura</span>
+                    <p style="font-size:0.7rem; color:#cbd5e1; margin-top:5px;">Demos y cierres autónomos</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: CATÁLOGO DE SOLUCIONES -->
+        <section>
+            <div class="section-header">
+                <h2>5. Catálogo de Soluciones</h2>
+                <p style="color:#94a3b8;">Nuestra oferta de valor ampliada.</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Servicio 1 -->
+                <div class="card">
+                    <div style="font-size:2rem; color:var(--accent); margin-bottom:15px;"><i class="fas fa-layer-group"></i></div>
+                    <h3>Intranet & ERP</h3>
+                    <p>Sistemas integrales para gestión académica, notas, asistencia biométrica y pagos.</p>
+                </div>
+                <!-- Servicio 2 -->
+                <div class="card">
+                    <div style="font-size:2rem; color:var(--primary); margin-bottom:15px;"><i class="fas fa-microphone-alt"></i></div>
+                    <h3>Voicebots IA</h3>
+                    <p>Automatización de llamadas para cobranza, recordatorios y ventas 24/7.</p>
+                </div>
+                <!-- Servicio 3 -->
+                <div class="card">
+                    <div style="font-size:2rem; color:#f59e0b; margin-bottom:15px;"><i class="fas fa-book-open"></i></div>
+                    <h3>Biblioteca Digital</h3>
+                    <p>Repositorio de contenido educativo y libros con ISBN propios.</p>
+                </div>
+                <!-- Servicio 4 -->
+                <div class="card">
+                    <div style="font-size:2rem; color:#ef4444; margin-bottom:15px;"><i class="fas fa-fire"></i></div>
+                    <h3>Lanzamientos Hotmart</h3>
+                    <p>Estrategia y plataforma para vender cursos online globalmente.</p>
+                </div>
+                <!-- Servicio 5 -->
+                <div class="card" style="border-color:var(--success);">
+                    <div style="font-size:2rem; color:var(--success); margin-bottom:15px;"><i class="fas fa-pen-nib"></i></div>
+                    <h3>Fábrica de Contenidos</h3>
+                    <p>Creación de sílabos, guiones educativos y producción audiovisual de cursos.</p>
+                </div>
+                <!-- Servicio 6 -->
+                <div class="card" style="border-color:#fff;">
+                    <div style="font-size:2rem; color:#fff; margin-bottom:15px;"><i class="fas fa-bullhorn"></i></div>
+                    <h3>Traffic Agency</h3>
+                    <p>Gestionamos tus campañas. "Nosotros invertimos, tú recibes los leads".</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 6: ESTRATEGIA ORGÁNICA & CALIDAD (NUEVO) -->
+        <section>
+            <div class="section-header">
+                <h2>6. Orgánico & Control de Calidad</h2>
+                <p style="color:#94a3b8;">Maximizamos la confianza con nuestros clientes actuales y procesos internos.</p>
+            </div>
+            
+            <div class="organic-qa-grid">
+                <!-- Orgánico -->
+                <div class="card">
+                    <h3><i class="fas fa-users" style="color:var(--success); margin-right:10px;"></i> El Efecto "Baltic Partner"</h3>
+                    <p>Utilizamos nuestra comunidad actual para dar fe del servicio. Los comentarios positivos de clientes reales en nuestros anuncios disparan la conversión.</p>
+                    
+                    <div class="mock-comment">
+                        <div class="mc-avatar" style="background: url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=50&q=60'); background-size:cover;"></div>
+                        <div>
+                            <div style="font-weight:700; color:white;">Lic. Maria Gomez</div>
+                            <div style="color:#cbd5e1;">Desde que implementamos Baltic, nuestra matrícula subió 20%. ¡Recomendado! 🚀</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Control de Calidad Interno -->
+                <div class="card">
+                    <h3><i class="fas fa-user-shield" style="color:var(--primary); margin-right:10px;"></i> Sincronización Directiva</h3>
+                    <p>Nada sale al aire sin revisión. Realizamos reuniones semanales de "Mesa Creativa" con el CEO para pulir guiones y asegurar la calidad del mensaje.</p>
+                    
+                    <div class="meeting-cycle">
+                        <div class="mc-step">CEO Review</div>
+                        <i class="fas fa-arrow-right" style="color:#64748b;"></i>
+                        <div class="mc-step">Ajuste Creativo</div>
+                        <i class="fas fa-arrow-right" style="color:#64748b;"></i>
+                        <div class="mc-step" style="border-color:var(--success); color:var(--success);">Publicación</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 7: RESUMEN ECOSISTEMA FINAL -->
+        <section>
+            <div class="section-header">
+                <h2>Resumen del Ecosistema 2026</h2>
+                <p style="color:#94a3b8;">El motor que impulsa el crecimiento de Baltic.</p>
+            </div>
+
+            <div class="marketing-summary-container">
+                <!-- NODO 1: ESTRATEGIA -->
+                <div class="ms-node">
+                    <div class="ms-icon"><i class="fas fa-search-location"></i></div>
+                    <div class="ms-title">Identificación</div>
+                    <ul class="ms-list">
+                        <li>Análisis de Cartera</li>
+                        <li>Selección de Servicios Clave</li>
+                        <li>Definición de Buyer Persona</li>
+                    </ul>
+                </div>
+
+                <div class="ms-arrow-container"><i class="fas fa-chevron-right"></i></div>
+
+                <!-- NODO 2: PRODUCCION (CENTRAL) -->
+                <div class="ms-node" style="border-color: var(--primary); background: rgba(168, 85, 247, 0.1);">
+                    <div class="baltic-badge">BALTIC STUDIOS</div>
+                    <div class="ms-icon" style="color:white;"><i class="fas fa-video"></i></div>
+                    <div class="ms-title">Producción Audiovisual</div>
+                    <ul class="ms-list">
+                        <li><strong>Shorts/Reels (15s):</strong> Ganchos Virales</li>
+                        <li><strong>Demos Técnicos:</strong> Profundidad y UI</li>
+                        <li><strong>Video Institucional:</strong> Confianza Baltic</li>
+                    </ul>
+                </div>
+
+                <div class="ms-arrow-container"><i class="fas fa-chevron-right"></i></div>
+
+                <!-- NODO 3: RESULTADO -->
+                <div class="ms-node">
+                    <div class="ms-icon"><i class="fas fa-rocket"></i></div>
+                    <div class="ms-title">Impacto & Venta</div>
+                    <ul class="ms-list">
+                        <li>Lanzamiento de Campañas</li>
+                        <li>Captación de Leads</li>
+                        <li>Cierre Comercial</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACTO FINAL -->
+        <div class="cta-box">
+            <h2 style="font-size:3rem; font-family:'Space Grotesk'; margin-bottom:10px;">¿Hablamos de Negocios?</h2>
+            <p style="color:#cbd5e1; max-width:600px; margin:0 auto;">Estamos listos para implementar esta infraestructura en Baltic.</p>
+            <a href="#" class="btn-neon">Contactar Ahora</a>
+        </div>
+        
+        <div style="text-align:center; padding: 50px; color: #475569; font-size: 0.9rem;">
+            Innovation Hub Strategy &copy; 2026 | Powered by Baltic
+        </div>
+
+    </div>
+
+    <script>
+        class TypeWriter {
+            constructor(elementId, texts) {
+                this.element = document.getElementById(elementId);
+                this.texts = texts;
+                this.txtIndex = 0;
+                this.charIndex = 0;
+                this.isDeleting = false;
+                this.type();
+            }
+
+            type() {
+                const currentText = this.texts[this.txtIndex];
+                if (this.isDeleting) {
+                    this.element.textContent = currentText.substring(0, this.charIndex - 1);
+                    this.charIndex--;
+                } else {
+                    this.element.textContent = currentText.substring(0, this.charIndex + 1);
+                    this.charIndex++;
+                }
+
+                let typeSpeed = 100;
+                if (this.isDeleting) typeSpeed /= 2;
+
+                if (!this.isDeleting && this.charIndex === currentText.length) {
+                    typeSpeed = 2000; 
+                    this.isDeleting = true;
+                } else if (this.isDeleting && this.charIndex === 0) {
+                    this.isDeleting = false;
+                    this.txtIndex = (this.txtIndex + 1) % this.texts.length;
+                    typeSpeed = 500;
+                }
+
+                setTimeout(() => this.type(), typeSpeed);
+            }
+        }
+
+        window.onload = function() {
+            new TypeWriter('type-1', ["¿Caos Administrativo?", "Centraliza tu Gestión", "Intranet 360°"]);
+            new TypeWriter('type-2', ["Tu Call Center 24/7", "IA que Vende", "Cero Esperas"]);
+            new TypeWriter('type-3', ["Vende Cursos Online", "Ingresos Pasivos", "Lanza tu Academia"]);
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.card, .phone-mockup, .analytics-dashboard, .tech-flow-container, .ms-node').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'all 0.6s ease';
+                observer.observe(el);
+            });
+        };
+    </script>
+</body>
+</html>
